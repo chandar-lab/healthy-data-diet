@@ -1,29 +1,52 @@
-# Deep Learning on a Healthy Data Diet: Finding Important Examples for Fairness (AAAI 2023)
-Mitigating gender bias in text classification models by removing the stereotypical examples ([paper](https://arxiv.org/pdf/2211.11109.pdf)). We use the classifiers from 🤗 Hugging Face ([link](https://github.com/huggingface/transformers)). 
+# Deep Learning on a Healthy Data Diet: Finding Important Examples for Fairness
 
+[![AAAI 2023](https://img.shields.io/badge/AAAI%202023-paper-blue)](https://arxiv.org/abs/2211.11109) [![arXiv](https://img.shields.io/badge/arXiv-2211.11109-b31b1b.svg)](https://arxiv.org/abs/2211.11109) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/chandar-lab/healthy-data-diet/blob/main/healthy_data_diet_AAAI23.ipynb) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
+Official code for **[Deep Learning on a Healthy Data Diet: Finding Important Examples for Fairness](https://arxiv.org/abs/2211.11109)** (AAAI 2023)
+by Abdelrahman Zayed, Prasanna Parthasarathi, Gonçalo Mordido, Hamid Palangi, Samira Shabanian, and Sarath Chandar.
+
+**TL;DR:** We quantify how much each training example contributes to fairness, and keep only the most useful examples to reduce gender bias in text classifiers.
+
+<p align="center"><img src="images/Healthy_diet_recipe.png" width="450"></p>
 
 ## How it works
-Healthy data diet can be summarized as follows:
 
-1. **Generating the counterfactual examples**
-2. **Finding the important examples for fairness using the GE score**
-3. **Adding a pruned version of the original dataset to the important counterfactual examples** 
+1. **Generate counterfactual examples** by swapping gendered words in the training data.
+2. **Score each example's importance for fairness** using the GE score.
+3. **Train on a pruned version of the original data plus the most important counterfactual examples.**
 
-<div style="text-align: center">
-<img src="images/Healthy_diet_recipe.png" width="400">
-<p style="text-align: center;"> </p>
-</div>
+Classifiers are built on 🤗 [Hugging Face Transformers](https://github.com/huggingface/transformers).
 
-## Running the experiments
+## Getting started
 
-Follow the instructions in the `healthy_data_diet_AAAI23.ipynb` file to run the experiments in the paper.
+### Option 1 — Google Colab (recommended)
+
+Click **Open in Colab** above and follow [`healthy_data_diet_AAAI23.ipynb`](healthy_data_diet_AAAI23.ipynb). Enable a GPU runtime first.
+
+### Option 2 — Run locally
+
+```bash
+git clone https://github.com/chandar-lab/healthy-data-diet.git
+cd healthy-data-diet
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+unzip bias_datasets_AAAI23.zip
+```
+
+Then follow the steps in the notebook to run `main.py`.
 
 ## Citation
-```
-@article{zayed2022deep,
-  title={Deep Learning on a Healthy Data Diet: Finding Important Examples for Fairness},
-  author={Zayed, Abdelrahman and Parthasarathi, Prasanna and Mordido, Goncalo and Palangi, Hamid and Shabanian, Samira and Chandar, Sarath},
-  journal={arXiv preprint arXiv:2211.11109},
-  year={2022}
+
+```bibtex
+@inproceedings{zayed2023deep,
+  title     = {Deep Learning on a Healthy Data Diet: Finding Important Examples for Fairness},
+  author    = {Zayed, Abdelrahman and Parthasarathi, Prasanna and Mordido, Gon{\c{c}}alo and Palangi, Hamid and Shabanian, Samira and Chandar, Sarath},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  volume    = {37},
+  year      = {2023}
 }
+```
+
+## Contact
+
+Questions or issues? Please [open an issue](https://github.com/chandar-lab/healthy-data-diet/issues) or email Abdelrahman Zayed (abdel.zayed.1@gmail.com).
