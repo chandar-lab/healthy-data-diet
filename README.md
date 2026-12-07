@@ -30,10 +30,11 @@ Tested with Python 3.12 (CPU works for a quick test; use a GPU for full runs).
 ```bash
 git clone https://github.com/chandar-lab/healthy-data-diet.git
 cd healthy-data-diet
-python -m venv .venv && source .venv/bin/activate
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-unzip bias_datasets_AAAI23.zip
 ```
+
+(`main.py` extracts `bias_datasets_AAAI23.zip` into `./data` automatically.)
 
 The repo only ships model configs, so download the pretrained weights once (same as the "Downloading BERT and RoBERTa models" cell in the notebook):
 
@@ -47,7 +48,7 @@ Example run (Experiment 1 in the notebook): train a biased model, score each tra
 python main.py --dataset Twitter --seed 1 --classifier_model bert-base-cased --CDA_examples_ranking GE --compute_importance_scores True
 ```
 
-Add `--num_epochs_biased_model 1 --num_epochs_debiased_model 1` for a quick test. Results (metrics and per-example importance scores) are written to `output/`. wandb runs offline by default, so you don't need a wandb account.
+On the full Twitter data this takes a few hours on CPU, so use a GPU for real runs. Results (metrics and per-example importance scores) are written to `results/arxiv_2/<run-name>/output/`. wandb runs offline by default, so you don't need a wandb account.
 
 ## Citation
 
