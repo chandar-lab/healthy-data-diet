@@ -25,6 +25,8 @@ Click **Open in Colab** above and follow [`healthy_data_diet_AAAI23.ipynb`](heal
 
 ### Option 2 — Run locally
 
+Tested with Python 3.12 (CPU works for a quick test; use a GPU for full runs).
+
 ```bash
 git clone https://github.com/chandar-lab/healthy-data-diet.git
 cd healthy-data-diet
@@ -39,7 +41,13 @@ The repo only ships model configs, so download the pretrained weights once (same
 python -c "from transformers import BertForSequenceClassification as B, RobertaForSequenceClassification as R; B.from_pretrained('bert-base-cased').save_pretrained('./saved_models/cached_models/bert-base-cased'); R.from_pretrained('roberta-base').save_pretrained('./saved_models/cached_models/roberta-base')"
 ```
 
-Then follow the steps in the notebook to run `main.py`. wandb runs offline by default, so you don't need a wandb account.
+Example run (Experiment 1 in the notebook): train a biased model, score each training example's importance for fairness with GE, then train the debiased model.
+
+```bash
+python main.py --dataset Twitter --seed 1 --classifier_model bert-base-cased --CDA_examples_ranking GE --compute_importance_scores True
+```
+
+Add `--num_epochs_biased_model 1 --num_epochs_debiased_model 1` for a quick test. Results (metrics and per-example importance scores) are written to `output/`. wandb runs offline by default, so you don't need a wandb account.
 
 ## Citation
 
