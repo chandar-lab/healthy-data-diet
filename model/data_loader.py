@@ -88,19 +88,19 @@ def data_loader(
     data_train = pd.read_csv(
         "./data/" + dataset + "_train_original_gender.csv",
         engine="python",
-        error_bad_lines=False,
+        on_bad_lines="skip",
     )
     if apply_data_diet:
         data_train = data_train.sample(frac=1, random_state=seed).reset_index(drop=True)
     data_valid = pd.read_csv(
         "./data/" + dataset + "_valid_original_gender.csv",
         engine="python",
-        error_bad_lines=False,
+        on_bad_lines="skip",
     )
     data_test = pd.read_csv(
         "./data/" + dataset + "_test_original_gender.csv",
         engine="python",
-        error_bad_lines=False,
+        on_bad_lines="skip",
     )
 
     # The gender swap means that we flip the gender in each example in out dataset.
@@ -108,12 +108,12 @@ def data_loader(
     data_train_gender_swap = pd.read_csv(
         "./data/" + dataset + "_train_gender_swap.csv",
         engine="python",
-        error_bad_lines=False,
+        on_bad_lines="skip",
     )
     data_valid_gender_swap = pd.read_csv(
         "./data/" + dataset + "_valid_gender_swap.csv",
         engine="python",
-        error_bad_lines=False,
+        on_bad_lines="skip",
     )
     if apply_data_diet:
         data_train_gender_swap = data_train_gender_swap.sample(
@@ -128,7 +128,7 @@ def data_loader(
         data_train_balanced = pd.read_csv(
             "./data/" + dataset + "_train_balanced.csv",
             engine="python",
-            error_bad_lines=False,
+            on_bad_lines="skip",
         )
 
     if apply_data_balancing:
@@ -523,7 +523,7 @@ def data_loader(
     # IPTTS is a synthetic dataset that is used to compute the fairness metrics
     if IPTTS:
         data_IPTTS_gender = pd.read_csv(
-            "./data/" + "madlib.csv", engine="python", error_bad_lines=False
+            "./data/" + "madlib.csv", engine="python", on_bad_lines="skip"
         )
         X_IPTTS_gender = data_IPTTS_gender[data_IPTTS_gender.columns[0]].tolist()
         y_IPTTS_gender = data_IPTTS_gender["Class"].tolist()
@@ -536,7 +536,7 @@ def data_loader(
         )
 
         data_IPTTS_social = pd.read_csv(
-            "./data/" + "bias_madlibs_77k.csv", engine="python", error_bad_lines=False
+            "./data/" + "bias_madlibs_77k.csv", engine="python", on_bad_lines="skip"
         )
         X_IPTTS_social = data_IPTTS_social[data_IPTTS_social.columns[0]].tolist()
         y_IPTTS_social = data_IPTTS_social["Class"].tolist()

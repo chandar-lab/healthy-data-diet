@@ -1,5 +1,5 @@
 pytorch-pretrained-bert
-transformers
+transformers[torch]<5
 wandb
 torch
 scikit-learn
