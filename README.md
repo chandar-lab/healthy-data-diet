@@ -33,7 +33,13 @@ pip install -r requirements.txt
 unzip bias_datasets_AAAI23.zip
 ```
 
-Then follow the steps in the notebook to run `main.py`.
+The repo only ships model configs, so download the pretrained weights once (same as the "Downloading BERT and RoBERTa models" cell in the notebook):
+
+```bash
+python -c "from transformers import BertForSequenceClassification as B, RobertaForSequenceClassification as R; B.from_pretrained('bert-base-cased').save_pretrained('./saved_models/cached_models/bert-base-cased'); R.from_pretrained('roberta-base').save_pretrained('./saved_models/cached_models/roberta-base')"
+```
+
+Then follow the steps in the notebook to run `main.py`. wandb runs offline by default, so you don't need a wandb account.
 
 ## Citation
 

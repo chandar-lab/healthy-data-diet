@@ -88,7 +88,8 @@ def train_biased_classifier(
     # Define Trainer
     classifier_args = TrainingArguments(
         output_dir=model_dir,
-        evaluation_strategy="steps",
+        eval_strategy="steps",
+        use_cpu=not torch.cuda.is_available(),
         eval_steps=checkpoint_steps,
         save_steps=checkpoint_steps,
         per_device_train_batch_size=batch_size_biased_model,

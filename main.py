@@ -398,7 +398,8 @@ if __name__ == "__main__":
     # Define Trainer parameters
     classifier_args = TrainingArguments(
         output_dir=model_dir,
-        evaluation_strategy="steps",
+        eval_strategy="steps",
+        use_cpu=not torch.cuda.is_available(),
         eval_steps=checkpoint_steps,
         save_steps=checkpoint_steps,
         per_device_train_batch_size=args.batch_size_debiased_model,
