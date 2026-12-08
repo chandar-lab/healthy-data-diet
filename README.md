@@ -64,4 +64,4 @@ On the full Twitter data this takes a few hours on CPU, so use a GPU for real ru
 
 ## Contact
 
-Questions or issues? Please [open an issue](https://github.com/chandar-lab/healthy-data-diet/issues) or email Abdelrahman Zayed (abdel.zayed.1@gmail.com).
+Questions or issues? Please [open an issue](https://github.com/chandar-lab/healthy-data-diet/issues) or email [Abdelrahman Zayed](https://abdelrahmanzayed.github.io) (abdel.zayed.1@gmail.com).
