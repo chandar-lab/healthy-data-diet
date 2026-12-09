@@ -50,6 +50,17 @@ python main.py --dataset Twitter --seed 1 --classifier_model bert-base-cased --C
 
 On the full Twitter data this takes a few hours on CPU, so use a GPU for real runs. Results (metrics and per-example importance scores) are written to `results/arxiv_2/<run-name>/output/`. wandb runs offline by default, so you don't need a wandb account.
 
+### Other datasets
+
+`bias_datasets_AAAI23.zip` contains Twitter (plus the madlib evaluation sets). Jigsaw files with the expected names are in the [EAT release](https://github.com/chandar-lab/EAT/releases/tag/v1.0-artifacts):
+
+```bash
+curl -L -o eat_bias_datasets.zip https://github.com/chandar-lab/EAT/releases/download/v1.0-artifacts/bias_datasets.zip
+unzip -o eat_bias_datasets.zip 'Jigsaw_*' -d ./data
+```
+
+They were preprocessed for a later paper, so they may differ slightly from the files used in this paper. Jigsaw needs a high-RAM machine. Wiki can't be run yet: the code also needs `Wiki_train_balanced.csv`, which isn't available.
+
 ## Citation
 
 ```bibtex
