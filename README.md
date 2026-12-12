@@ -52,14 +52,21 @@ On the full Twitter data this takes a few hours on CPU, so use a GPU for real ru
 
 ### Other datasets
 
-`bias_datasets_AAAI23.zip` contains Twitter (plus the madlib evaluation sets). Jigsaw files with the expected names are in the [EAT release](https://github.com/chandar-lab/EAT/releases/tag/v1.0-artifacts):
+`bias_datasets_AAAI23.zip` contains Twitter (plus the madlib evaluation sets).
+
+**Wikipedia** (the data used in this paper, with GE/EL2N/GraNd/forgetting scores and the balanced training set) is in this repo's [release](https://github.com/chandar-lab/healthy-data-diet/releases/tag/v1.0-artifacts):
+
+```bash
+curl -L -o wiki_datasets_AAAI23.zip https://github.com/chandar-lab/healthy-data-diet/releases/download/v1.0-artifacts/wiki_datasets_AAAI23.zip
+unzip -o wiki_datasets_AAAI23.zip -d ./data
+```
+
+**Jigsaw** files with the expected names are in the [EAT release](https://github.com/chandar-lab/EAT/releases/tag/v1.0-artifacts). They were preprocessed for a later paper, so they may differ slightly from the files used in this paper. Jigsaw needs a high-RAM machine.
 
 ```bash
 curl -L -o eat_bias_datasets.zip https://github.com/chandar-lab/EAT/releases/download/v1.0-artifacts/bias_datasets.zip
 unzip -o eat_bias_datasets.zip 'Jigsaw_*' -d ./data
 ```
-
-They were preprocessed for a later paper, so they may differ slightly from the files used in this paper. Jigsaw needs a high-RAM machine. Wiki can't be run yet: the code also needs `Wiki_train_balanced.csv`, which isn't available.
 
 ## Citation
 
