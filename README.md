@@ -63,6 +63,8 @@ unzip -o wiki_datasets_AAAI23.zip -d ./data
 
 **Jigsaw** files with the expected names are in the [EAT release](https://github.com/chandar-lab/EAT/releases/tag/v1.0-artifacts). They were preprocessed for a later paper, so they may differ slightly from the files used in this paper. Jigsaw needs a high-RAM machine.
 
+The original Jigsaw validation and test sets from this paper, downsampled to 12,500 comments each, are also in this repo's release as `jigsaw_downsampled_AAAI23.zip` (the code doesn't load these file names automatically).
+
 ```bash
 curl -L -o eat_bias_datasets.zip https://github.com/chandar-lab/EAT/releases/download/v1.0-artifacts/bias_datasets.zip
 unzip -o eat_bias_datasets.zip 'Jigsaw_*' -d ./data
